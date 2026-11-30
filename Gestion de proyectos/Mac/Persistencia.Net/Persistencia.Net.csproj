@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles the original Persistencia sources for .NET 8 (EF6 on SQL Server). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Persistencia</AssemblyName>
+    <RootNamespace>PersistenciaImp</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Persistencia\**\*.cs" Exclude="..\..\Persistencia\bin\**;..\..\Persistencia\obj\**;..\..\Persistencia\Properties\**" />
+    <PackageReference Include="EntityFramework" Version="6.5.1" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
+    <ProjectReference Include="..\Dominio.Net\Dominio.Net.csproj" />
+  </ItemGroup>
+</Project>

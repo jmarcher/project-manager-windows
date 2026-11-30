@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles the original Dominio sources for .NET 8 (cross-platform). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Dominio</AssemblyName>
+    <RootNamespace>Dominio</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Nullable>disable</Nullable>
+    <NoWarn>CS0659;CS0661;CS0660</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Dominio\**\*.cs" Exclude="..\..\Dominio\bin\**;..\..\Dominio\obj\**;..\..\Dominio\Properties\**" />
+    <PackageReference Include="EntityFramework" Version="6.5.1" />
+  </ItemGroup>
+</Project>

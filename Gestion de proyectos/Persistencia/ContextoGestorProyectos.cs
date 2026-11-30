@@ -19,7 +19,17 @@ namespace PersistenciaImp
         public DbSet<Etapa> Etapas { get; set; }
         public DbSet<Tarea> Tareas { get; set; }
 
+        #if NETCOREAPP
+        // .NET 8 build (macOS/Linux): no LocalDB, use SQL Server from docker-compose.
+        // Override with env var GESTOR_CONNECTION_STRING.
+        public static string CadenaConexion =>
+            System.Environment.GetEnvironmentVariable("GESTOR_CONNECTION_STRING")
+            ?? "Server=127.0.0.1,1433;Database=GestorProyectos;User Id=sa;Password=Gestor_Proy3ctos!;Encrypt=False;TrustServerCertificate=True;";
+
+        public ContextoGestorProyectos() : base(CadenaConexion)
+#else
         public ContextoGestorProyectos() : base()
+#endif
         {
             Configuration.LazyLoadingEnabled = false;
         }

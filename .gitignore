@@ -6,3 +6,7 @@ Gestion de proyectos/InterfazGrafica/bin/Debug/InterfazGrafica.vshost.applicatio
 Gestion de proyectos/InterfazGrafica/Properties/app.manifest
 Gestion de proyectos/InterfazGrafica/InterfazGrafica_TemporaryKey.pfx
 Gestion de proyectos/TestResults/
+
+# .NET / Avalonia port
+Gestion de proyectos/Mac/**/bin/
+Gestion de proyectos/Mac/**/obj/
